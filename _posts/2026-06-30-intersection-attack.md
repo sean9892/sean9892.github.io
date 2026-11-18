@@ -1,7 +1,6 @@
 ---
 layout: post
 slug: intersection-attack
-jektex: true
 title: "Intersection attack from the scratch"
 ---
 
@@ -39,13 +38,13 @@ $$
     B_Q(x,y) = Q(x+y)-Q(x)-Q(y)
 $$
 
-and it is bilinear. After choosing a basis of \(V\simeq K^n\), every quadratic polynomial can be represented as
+We additionally require this polar form to be bilinear. After choosing a basis of \(V\simeq K^n\), every homogeneous quadratic polynomial can be represented as
 
 $$
     Q_M(x)=x^T M x
 $$
 
-for some matrix \(M\in K^{n	imes n}\). Expanding this expression gives
+for some matrix \(M\in K^{n\times n}\). Expanding this expression gives
 
 $$
     x^T Mx  = \sum_i m_{ii}x_i^2 + \sum_{i<j}(m_{ij}+m_{ji})x_ix_j.
@@ -145,7 +144,7 @@ The standard UOV trapdoor view is precisely that the public quadratic map vanish
 
 ### Characteristic polynomial
 
-For a square matrix \(A\in K^{n	\times n}\), its characteristic polynomial is
+For a square matrix \(A\in K^{n\times n}\), its characteristic polynomial is
 
 $$
     \chi_A(t)=\det(tI_n-A).

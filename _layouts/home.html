@@ -1,25 +1,15 @@
 ---
 layout: default
 ---
-<style>
-  #banner {
-    height:150px;
-
-    background: url("{{site.favicon}}") 0 0;
-    background-size: cover;
-    background-position: center center;
-    filter: invert(100%);
-  }
-</style>
-
-<header>
-  <div id="banner"></div>
+<header class="home-header">
+  <p class="eyebrow">Personal archive</p>
   <h1>{{ site.title }}</h1>
   {%-if site.theme_config.show_description-%}
-    <p>{{ site.description }}</p>
+    <p class="home-description">{{ site.description }}</p>
   {%-endif-%}
+  <div class="home-rule" aria-hidden="true"><span></span></div>
 </header>
-
-{%-include menu_item.html collection=site.data.menu.entries-%}
-
+<div class="home-menu">
+  {%-include menu_item.html collection=site.data.menu.entries-%}
+</div>
 {{ content }}

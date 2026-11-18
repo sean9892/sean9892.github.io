@@ -1,26 +1,11 @@
-<ul>
-  {%-for item in include.collection-%}
-    <li>
-    {%- if item.url -%}
-      <a href="{{ item.url }}">{{ item.title }}</a>
-    {%- else -%}
-      {{ item.title }}
-    {%- endif -%}
-    </li>
-
+{%-for item in include.collection-%}
+  <section class="menu-section{% if item.post_list %} menu-section--posts{% endif %}">
+    <h2 class="section-label">{% if item.url %}<a href="{{ item.url | relative_url }}">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}</h2>
     {%-if item.post_list-%}
-      {%
-        include post_list.html
-          category=item.post_list.category
-          limit=item.post_list.limit
-          show_more=item.post_list.show_more
-          show_more_text=item.post_list.show_more_text
-          show_more_url=item.post_list.show_more_url
-     -%}
+      {% include post_list.html category=item.post_list.category limit=item.post_list.limit show_more=item.post_list.show_more show_more_text=item.post_list.show_more_text show_more_url=item.post_list.show_more_url %}
     {%-endif-%}
-
     {%-if item.entries-%}
-      {%-include menu_item.html collection=item.entries-%}
+      <div class="menu-entries">{%-include menu_item.html collection=item.entries-%}</div>
     {%-endif-%}
-  {%-endfor-%}
-</ul>
+  </section>
+{%-endfor-%}

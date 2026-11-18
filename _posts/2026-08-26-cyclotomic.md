@@ -1,15 +1,16 @@
 ---
 layout: post
+lang: ko
 slug: cyclotomic
-jektex: true
 title: "(Ko) [Paper Review] Factoring with Cyclotomic polynomials"
 ---
 
 ## Intro
 
-[이전 글](https://sean9892.github.io/new-unsafe-primes/)에서 특수한 상황에 적용할 수 있는 소인수분해 알고리즘에 관해 이야기했었습니다. 해당 글에서 다룬 Lenstra-ECM과 마찬가지로, 특수한 조건의 소인수분해 알고리즘은 대개 특정한 군(group)의 위수의 배수를 안다는 가정을 합니다. 이번 글에서는 이러한 아이디어의 근간이 되는 Pollard's \(p-1\) algorithm, Williams's \(p+1\) algorithm과 그 일반화인 Factoring with cyclotomic polynomials에 대해 다루어 보겠습니다.
+[이전 글]({{ '/new-unsafe-primes/' | relative_url }})에서 특수한 상황에 적용할 수 있는 소인수분해 알고리즘에 관해 이야기했었습니다. 해당 글에서 다룬 Lenstra-ECM과 마찬가지로, 특수한 조건의 소인수분해 알고리즘은 대개 특정한 군(group)의 위수의 배수를 안다는 가정을 합니다. 이번 글에서는 이러한 아이디어의 근간이 되는 Pollard's \(p-1\) algorithm, Williams's \(p+1\) algorithm과 그 일반화인 Factoring with cyclotomic polynomials에 대해 다루어 보겠습니다.
 
 ### Pollard's \(p-1\) algorithm
+{: id="pollards-p1p-1p1-algorithm"}
 
 페르마 소정리에 기반한 알고리즘입니다. \(p-1\)의 배수 \(E\)를 알고 있다고 가정합니다. 페르마 소정리는 다음을 보장합니다.
 
@@ -17,15 +18,16 @@ $$
 a^{p-1}\equiv 1\pmod p
 $$
 
-이는 \(a\)가 \(p\)의 배수일 때 성립하지 않지만, 그러한 경우는 일반적으로 마주하기 어려우며 마주하더라도 \(N=pq\)와 \(a\)의 gcd가 1이 아닌지 확인하여 \(p\)를 복구할 수 있기 때문에 고려하지 않습니다. \(E\)는 \(p-1\)의 배수이므로, 다음이 성립합니다.
+이는 \(a\)가 \(p\)의 배수일 때 성립하지 않으므로, 먼저 \(d=\gcd(a,N)\)을 계산합니다. \(1<d<N\)이면 비자명한 인수를 찾은 것이고, \(d=N\)이면 \(a\)를 다시 고릅니다. 이제 \(d=1\)이라고 하겠습니다. \(E\)는 \(p-1\)의 배수이므로, 다음이 성립합니다.
 
 $$
 a^E\equiv \left(a^{p-1}\right)^z\equiv 1^z\equiv 1\pmod p
 $$
 
-즉 \(a^E-1\)은 \(p\)의 배수이며, 이는 \(N\)으로 나눈 나머지에 대해서도 성립합니다. \((a^E-1)\mod N\)은 쉽게 계산할 수 있으므로, \(\gcd((a^E-1)\mod N, N)\)을 계산하여 \(p\)를 얻을 수 있습니다.
+즉 \(a^E-1\)은 \(p\)의 배수이며, 이는 \(N\)으로 나눈 나머지에 대해서도 성립합니다. \((a^E-1)\mod N\)은 쉽게 계산할 수 있으므로, \(d=\gcd((a^E-1)\mod N,N)\)을 계산합니다. \(1<d<N\)일 때 인수를 얻으며, \(d=N\)이면 이번 시도는 실패입니다. 예를 들어 \(N=35,p=5,E=12\)이면 모든 가역원 \(a\)에 대해 \(d=35\)입니다. \(E\)가 \(q-1\)의 배수이기도 하면 \(a\)만 바꾸어서는 해결되지 않으므로, 더 작은 지수로 중간 gcd를 확인하거나 다른 분해 방법을 사용해야 합니다.
 
 ### Williams's \(p+1\) algorithm
+{: id="williamss-p1p1p1-algorithm"}
 
 [영문 위키피디아](https://en.wikipedia.org/wiki/Williams%27s_p_%2B_1_algorithm)에서 정의하는 Williams's \(p+1\) algorithm을 알아봅시다. 이는 선형점화식을 활용합니다.
 
@@ -53,7 +55,7 @@ $$
 
 이때 전이행렬의 특성다항식은 \(x^2-Ax+1\)이며, 이는 \(A^2-4\)가 \(\text{mod } p\)에서 이차잉여인지에 따라 대각화가 가능할 수도, 그렇지 않을 수도 있습니다.
 
-\(\left(\frac{A^2-4}{p}\right)=1\)가 성립한다면 특성다항식의 두 근 \(\alpha,\beta\)는 \(\begin{bmatrix}A & -1\\1 & 0\end{bmatrix}\sim \begin{bmatrix}\alpha & 0\\0 & \beta\end{bmatrix}\)을 만족합니다. \(\alpha,\beta\)는 페르마 소정리에 따라 \(\alpha^{p-1}\equiv\beta^{p-1}\equiv1\pmod p\)을 만족하므로, 전이행렬의 multiplicative order는 \(p-1\), 즉 수열의 주기도 \(p-1\)이 됩니다.
+\(\left(\frac{A^2-4}{p}\right)=1\)가 성립한다면 특성다항식의 두 근 \(\alpha,\beta\)는 \(\begin{bmatrix}A & -1\\1 & 0\end{bmatrix}\sim \begin{bmatrix}\alpha & 0\\0 & \beta\end{bmatrix}\)을 만족합니다. \(\alpha,\beta\)는 페르마 소정리에 따라 \(\alpha^{p-1}\equiv\beta^{p-1}\equiv1\pmod p\)을 만족하므로, 전이행렬의 multiplicative order와 수열의 주기는 모두 \(p-1\)의 약수입니다. 반드시 \(p-1\)과 같지는 않습니다. 예를 들어 \(p=7,A=6\)이면 \(V_j\bmod7\)은 \(2,6,6,2,6,6,\ldots\)이므로 주기는 \(3\)입니다.
 
 \(\left(\frac{A^2-4}{p}\right)=-1\)로 \(\mathbb{F}_p\)에서 대각화가 불가능한 경우라도, \(\mathbb{F}_{p^2}\)에서는 대각화가 가능합니다. \(\mathbb{F}_{p^2}\)에서의 고유값 \(\alpha,\beta\)는 서로 (\(\mathbb{F}_{p^2}\simeq \mathbb{F}_p[\sqrt{D}]\)라는 관점에서) 켤레이고, Frobenius map \(x\mapsto x^p\)에 대해 \(\beta=\alpha^p\)를 만족합니다.
 
@@ -61,9 +63,10 @@ $$
 
 즉 \(A^2-4\)가 이차잉여가 아닌 \(A\)를 찾는다면 주기가 \(p+1\)의 약수인 수열을 얻을 수 있습니다. 이차잉여는 약 50% 존재하므로, 평균 2번 정도 시도하면 적절한 \(A\)를 찾을 것이라고 기대할 수 있습니다.
 
-\(p+1\)의 배수인 \(E\)를 안다면, \(V_E\equiv2\pmod p\)라는 것을 알 수 있으므로 \(\gcd(V_E-2,N)\)을 계산하여 \(p\)를 계산할 수 있습니다.
+\(p+1\)의 배수인 \(E\)를 안다면, \(V_E\equiv2\pmod p\)라는 것을 알 수 있으므로 \(d=\gcd(V_E-2,N)\)을 계산합니다. 여기서도 \(1<d<N\)일 때만 인수를 얻습니다. \(d=N\)이면 \(A\)를 바꾸거나 더 작은 지수의 중간 gcd를 확인할 수 있지만, 지수가 양쪽 성분의 주기를 모두 포함하면 \(A\)를 바꾸는 것만으로는 성공이 보장되지 않습니다.
 
 ### Williams's \(p+1\) algorithm - alternative
+{: id="williamss-p1p1p1-algorithm---alternative"}
 
 직전 문단에서 설명한 알고리즘은 Pollard's \(p-1\) algorithm과 유사하다는 느낌은 잘 들지 않습니다. 본질적으로 군이지만, 수열을 사용하여 그 구조가 직관적으로 와닿지 않을 수 있기 때문일 것입니다. 이에 군에 집중한 방식의 Williams's \(p+1\) algorithm을 살펴보겠습니다.
 
@@ -151,13 +154,13 @@ $$
 R_m=\mathcal{O}_m/N\mathcal{O}_m
 $$
 
-\(R_m\)의 element는 period basis에 대한 \(k\)개의 계수로 저장할 수 있으며, 각 계수는 \(\text{mod }N\)의 정수입니다. multiplication은 미리 계산한 multiplication table로 수행하고, \(\sigma\)는 계수들을 한 칸씩 순환시키는 linear transformation으로 수행합니다. Gaussian period \(\eta_0\)의 minimal polynomial \(f_m(X)\)를 사용하여 좀 더 익숙한 형태로 표현할 수도 있습니다.
+\(R_m\)의 element는 period basis에 대한 \(k\)개의 계수로 저장할 수 있으며, 각 계수는 \(\text{mod }N\)의 정수입니다. multiplication은 미리 계산한 multiplication table로 수행하고, \(\sigma\)는 계수들을 한 칸씩 순환시키는 linear transformation으로 수행합니다. Gaussian period \(\eta_0\)의 minimal polynomial \(f_m(X)\)를 사용하는 다음 표현은 index \([\mathcal{O}_m:\mathbb{Z}[\eta_0]]\)가 \(N\)과 서로소일 때 성립합니다.
 
 $$
 R_m\simeq(\mathbb{Z}/N\mathbb{Z})[X]/(f_m(X))
 $$
 
-이 경우 \(\sigma\)는 power basis 위의 \(k\times k\) matrix로 구현됩니다.
+이 조건 아래에서 \(\sigma\)는 power basis 위의 \(k\times k\) matrix로 구현됩니다. 일반적으로는 앞서 설명한 integral period basis와 multiplication table을 사용하면 됩니다. 예를 들어 \(m=181,k=3\)의 period polynomial은 \(X^3+X^2-60X-67\)이며 index가 \(5\)이므로, \(5\mid N\)일 때 위 power-basis 표현을 그대로 사용할 수는 없습니다.
 
 이제 \(N=pq\)라고 하면 중국인의 나머지 정리에 의해
 
