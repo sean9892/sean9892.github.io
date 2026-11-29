@@ -41,6 +41,8 @@ On Linux, use `install --with-deps chromium webkit` if browser system libraries 
 
 Add posts as `_posts/YYYY-MM-DD-title.md` with `layout: post`, a unique `slug`, and a `title` in YAML front matter. Use `lang: ko` for Korean posts. Wrap local URLs with Jekyll's `relative_url` filter, for example `{{ '/assets/img/example.png' | relative_url }}`, so project prefixes also work.
 
+Publication dates use `Asia/Seoul` (KST, UTC+09:00). A filename date starts at midnight in Korea; for a specific time, set front matter such as `date: 2026-11-30 09:00:00 +0900`. Future posts are omitted until a build at or after their publication time. The deployment workflow runs on pushes or manual dispatch, so reaching that time alone does not trigger publication.
+
 Use `\(...\)` for inline math and `\[...\]` or `$$...$$` for display math. Kramdown recognizes math before Jektex renders it during the build; delimiters inside code spans and code blocks remain literal.
 
 Put unfinished posts in `_drafts/` and preview them with `bundle exec jekyll serve --drafts`. Production builds omit drafts. This is a publishing convention, not private storage: files committed to a public repository are public even when omitted from the website.
